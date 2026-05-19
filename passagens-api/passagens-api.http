@@ -1,0 +1,110 @@
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### Esperado: 200 OK com array de 3 passagens iniciais
+GET {{baseUrl}}/passagens
+Accept: {{contentType}}
+
+###
+
+### Esperado: 200 OK com a passagem de id 1
+GET {{baseUrl}}/passagens/1
+Accept: {{contentType}}
+
+###
+
+### Esperado: 404 Not Found
+GET {{baseUrl}}/passagens/999
+Accept: {{contentType}}
+
+###
+
+### Esperado: 201 Created com o objeto criado (id = 4)
+POST {{baseUrl}}/passagens
+Content-Type: {{contentType}}
+
+{
+  "passageiro": "João Oliveira",
+  "assento": 45,
+  "origem": "São Paulo (Tietê)",
+  "destino": "Campinas (Terminal Central)",
+  "data": "2025-12-01",
+  "status": "CONFIRMADO"
+}
+
+###
+
+### Esperado: 400 Bad Request ("Assento 12 já está ocupado.")
+POST {{baseUrl}}/passagens
+Content-Type: {{contentType}}
+
+{
+  "passageiro": "Pedro Lima",
+  "assento": 12,
+  "origem": "Recife (TIP)",
+  "destino": "Natal (Rodoviária Nova)",
+  "data": "2025-11-10",
+  "status": "PENDENTE"
+}
+
+###
+
+### Esperado: 200 OK com os dados atualizados
+PUT {{baseUrl}}/passagens/2
+Content-Type: {{contentType}}
+
+{
+  "passageiro": "Carlos Souza",
+  "assento": 7,
+  "origem": "Brasília (Rodoviária do Plano Piloto)",
+  "destino": "Fortaleza (Rodoviária Engenheiro João Thomé)",
+  "data": "2025-08-05",
+  "status": "CONFIRMADO"
+}
+
+###
+
+### Esperado: 404 Not Found
+PUT {{baseUrl}}/passagens/999
+Content-Type: {{contentType}}
+
+{
+  "passageiro": "Fantasma",
+  "assento": 99,
+  "origem": "Lugar Nenhum",
+  "destino": "Lugar Algum",
+  "data": "2025-01-01",
+  "status": "PENDENTE"
+}
+
+###
+
+### Esperado: 204 No Content
+DELETE {{baseUrl}}/passagens/3
+Accept: {{contentType}}
+
+###
+
+### Esperado: 404 Not Found
+DELETE {{baseUrl}}/passagens/999
+Accept: {{contentType}}
+
+###
+
+### Esperado: 200 OK com passagens cujo destino contém "Fortaleza"
+GET {{baseUrl}}/passagens/busca?destino=Fortaleza
+Accept: {{contentType}}
+
+###
+
+### Esperado: 200 OK — busca por "campinas" deve encontrar "Campinas (Terminal Central)"
+GET {{baseUrl}}/passagens/busca?destino=campinas
+Accept: {{contentType}}
+
+###
+
+### Esperado: 200 OK com array vazio []
+GET {{baseUrl}}/passagens/busca?destino=destino-inexistente
+Accept: {{contentType}}
+
+###
