@@ -1,0 +1,75 @@
+passagens-api/target/
+passagens-api/.mvn/wrapper/maven-wrapper.jar
+passagens-api/.mvn/wrapper/MavenWrapperDownloader.java
+!passagens-api/.mvn/wrapper/maven-wrapper.properties
+
+
+passagens-api-cli/.gradle/
+passagens-api-cli/build/
+passagens-api-cli/gradle/wrapper/gradle-wrapper.jar
+!passagens-api-cli/gradle/wrapper/gradle-wrapper.properties
+
+
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse / Spring Tool Suite
+.classpath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# NetBeans
+nbactions.xml
+nb-configuration.xml
+
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+logs/
+spring.log
+
+
+# ── Variáveis de ambiente e segredos ─────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
