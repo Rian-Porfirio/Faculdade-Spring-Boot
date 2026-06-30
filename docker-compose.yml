@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  hospital-db:
+    image: postgres:16-alpine
+    container_name: hospital-db
+    environment:
+      POSTGRES_DB: hospital_db
+      POSTGRES_USER: hospital_user
+      POSTGRES_PASSWORD: hospital_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - hospital-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hospital_user -d hospital_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  hospital-api:
+    build: .
+    container_name: hospital-api
+    depends_on:
+      hospital-db:
+        condition: service_healthy
+    environment:
+      DB_HOST: hospital-db
+      DB_PORT: 5432
+      DB_NAME: hospital_db
+      DB_USER: hospital_user
+      DB_PASSWORD: hospital_pass
+    ports:
+      - "8080:8080"
+
+volumes:
+  hospital-db-data:
